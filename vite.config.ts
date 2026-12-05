@@ -1,0 +1,16 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import { resolve } from 'node:path'
+
+export default defineConfig({
+  plugins: [react()],
+  build: {
+    assetsDir: '_app',
+    rollupOptions: {
+      input: {
+        main: resolve(import.meta.dirname, 'index.html'),
+        mare: resolve(import.meta.dirname, 'projetos/barbearia-mare-alta/index.html'),
+      },
+    },
+  },
+})
