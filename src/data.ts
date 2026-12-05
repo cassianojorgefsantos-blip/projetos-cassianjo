@@ -1,6 +1,6 @@
 export const LANDING_URL = 'https://ldpages.cassianjo.com.br'
 export const DEMO_BURGER_URL = 'https://burger.cassianjo.com.br'
-export const MARE_URL = 'https://barbearia-mare-alta.vercel.app'
+export const MARE_URL = 'https://barbearia.cassianjo.com.br'
 export const WHATSAPP = 'https://wa.me/5581981399848'
 export const WHATSAPP_TXT = '(81) 98139-9848'
 // O e-mail de contato vem de VITE_CONTACT_EMAIL (arquivo .env, não versionado).

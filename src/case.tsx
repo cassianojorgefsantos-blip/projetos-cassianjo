@@ -46,7 +46,7 @@ function Case() {
               <div><dt>O que é</dt><dd>Site com agendamento online, área do cliente e painel do dono. Marca fictícia, feita para portfólio.</dd></div>
               <div><dt>Feito por</dt><dd>Cassiano Jorge, do briefing ao site no ar</dd></div>
               <div><dt>Tecnologias</dt><dd>React, TypeScript, Vercel Functions, PostgreSQL (Neon), Zod</dd></div>
-              <div><dt>No ar</dt><dd><a href={MARE_URL} target="_blank" rel="noopener noreferrer">barbearia-mare-alta.vercel.app</a></dd></div>
+              <div><dt>No ar</dt><dd><a href={MARE_URL} target="_blank" rel="noopener noreferrer">barbearia.cassianjo.com.br</a></dd></div>
             </dl>
           </div>
         </section>

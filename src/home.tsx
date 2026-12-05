@@ -113,7 +113,7 @@ function Card({ p, cls }: { p: Project; cls: string }) {
           </a>
         )}
         {p.slug === 'barbearia-mare-alta' && (
-          <a className="link" href="https://barbearia-mare-alta.vercel.app" target="_blank" rel="noopener noreferrer">
+          <a className="link" href="https://barbearia.cassianjo.com.br" target="_blank" rel="noopener noreferrer">
             Abrir o site no ar <Arrow />
           </a>
         )}
