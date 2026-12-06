@@ -5,7 +5,7 @@ import { SplitText } from 'gsap/SplitText'
 import { siJavascript, siTypescript, siReact, siNodedotjs, siPostgresql, siSqlite, siPython, siGit, siDocker, siUnity } from 'simple-icons'
 import './styles.css'
 import { Arrow, Cursor, Nav, reduced, useSite } from './shared'
-import { EMAIL, GITHUB, LANDING_URL, LINKEDIN, WHATSAPP, WHATSAPP_TXT, projects, stack, type Project } from './data'
+import { EMAIL, GITHUB, INSTAGRAM, INSTAGRAM_HANDLE, LANDING_URL, LINKEDIN, WHATSAPP, WHATSAPP_TXT, projects, stack, type Project } from './data'
 
 gsap.registerPlugin(SplitText)
 const ParticleField = lazy(() => import('./ParticleField'))
@@ -57,8 +57,8 @@ function Hero() {
             Eu faço <em>sites e sistemas</em> para negócio pequeno, do Recife, com capricho de estúdio.
           </p>
           <div className="hero-cta">
-            <a className="btn" data-magnetic href="#projetos">Ver projetos <Arrow /></a>
-            <a className="btn ghost" data-magnetic href={WHATSAPP} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+            <a className="btn" data-magnetic href={LANDING_URL} target="_blank" rel="noopener noreferrer">Monte seu orçamento <Arrow /></a>
+            <a className="btn ghost" data-magnetic href="#projetos">Ver projetos</a>
           </div>
         </div>
       </div>
@@ -75,19 +75,20 @@ function Hero() {
 }
 
 function Media({ p }: { p: Project }) {
-  const [failed, setFailed] = useState(false)
+  const [failed, setFailed] = useState(!p.img)
+  const link = p.href ? { href: p.href } : {}
   return (
-    <a className={'media' + (p.scroll ? ' scroll' : '')} data-clip href={p.href} tabIndex={-1} aria-hidden="true"
+    <a className={'media' + (p.scroll ? ' scroll' : '')} data-clip {...link} tabIndex={-1} aria-hidden="true"
       {...(p.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
       {failed ? (
-        <div className="ph"><b>{p.title}</b><span>{p.note}</span></div>
+        <div className="ph"><b>{p.title}</b><span>{p.badge ?? ''}</span></div>
       ) : (
         <>
           <img className="img1" src={p.img} alt="" loading="lazy" decoding="async" width={1600} height={p.scroll ? 2200 : 1000} onError={() => setFailed(true)} />
           {p.img2 && <img className="img2" src={p.img2} alt="" loading="lazy" decoding="async" width={1600} height={1000} />}
         </>
       )}
-      {failed && p.note && <span className="badge">{p.note}</span>}
+      {p.badge && !failed && <span className="badge">{p.badge}</span>}
     </a>
   )
 }
@@ -112,11 +113,13 @@ function Card({ p, cls }: { p: Project; cls: string }) {
             {p.hrefLabel} <Arrow />
           </a>
         )}
-        {p.slug === 'barbearia-mare-alta' && (
-          <a className="link" href="https://barbearia.cassianjo.com.br" target="_blank" rel="noopener noreferrer">
-            Abrir o site no ar <Arrow />
+        {p.live && (
+          <a className="link" href={p.live} target="_blank" rel="noopener noreferrer">
+            {p.liveLabel} <Arrow />
           </a>
         )}
+        {!p.href && p.badge && <span className="soon">{p.badge}</span>}
+        {p.credit && <small className="credit">{p.credit}</small>}
       </div>
     </article>
   )
@@ -128,13 +131,14 @@ function Projects() {
       <div className="wrap">
         <div className="sec-head" data-reveal>
           <h2 className="display">Projetos em destaque</h2>
-          <span className="count">04 trabalhos</span>
+          <span className="count">08 trabalhos</span>
         </div>
         <div className="cards">
           <Card p={projects[0]} cls="wide" />
-          <Card p={projects[1]} cls="" />
-          <Card p={projects[2]} cls="" />
+          <Card p={projects[1]} cls="wide rev" />
+          <Card p={projects[2]} cls="wide" />
           <Card p={projects[3]} cls="wide rev" />
+          {projects.slice(4).map((p) => <Card key={p.slug} p={p} cls="" />)}
         </div>
       </div>
     </section>
@@ -208,9 +212,9 @@ function Offer() {
             <li>Reforma e manutenção <small>seu site de pé e rápido</small></li>
           </ol>
           <div className="offer-side" data-reveal>
-            <p>Valores, o passo a passo e as regras estão na página dos serviços.</p>
+            <p>Quer um site assim? Escolha o tipo de site e os adicionais, veja o total e envie pelo WhatsApp.</p>
             <a className="btn dark" data-magnetic href={LANDING_URL} target="_blank" rel="noopener noreferrer">
-              Ver serviços e preços <Arrow />
+              Quer um site assim? Monte seu orçamento <Arrow />
             </a>
           </div>
         </div>
@@ -230,20 +234,25 @@ function Contact() {
           <div data-reveal>
             <p>Conte o que o seu negócio precisa. Respondo rápido e sem enrolação.</p>
             <div className="cta-wrap">
-              <a className="btn big" data-magnetic href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-                Chamar no WhatsApp <Arrow />
+              <a className="btn big" data-magnetic href={LANDING_URL} target="_blank" rel="noopener noreferrer">
+                Quer um site assim? Monte seu orçamento <Arrow />
+              </a>
+              <a className="btn ghost big" data-magnetic href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                Chamar no WhatsApp
               </a>
             </div>
           </div>
           <div className="channels" data-reveal>
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer"><span>WhatsApp</span>{WHATSAPP_TXT}<Arrow /></a>
             {EMAIL && <a href={`mailto:${EMAIL}`}><span>E-mail</span>{EMAIL}<Arrow /></a>}
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer"><span>Instagram</span>{INSTAGRAM_HANDLE}<Arrow /></a>
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer"><span>LinkedIn</span>cassiano-jorge<Arrow /></a>
             <a href={GITHUB} target="_blank" rel="noopener noreferrer"><span>GitHub</span>cassianojorgefsantos-blip<Arrow /></a>
           </div>
         </div>
         <footer className="foot">
           <span>© 2026 Cassiano Jorge, Recife-PE</span>
+          <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram {INSTAGRAM_HANDLE}</a>
           <a href="#topo">Voltar ao topo</a>
         </footer>
       </div>

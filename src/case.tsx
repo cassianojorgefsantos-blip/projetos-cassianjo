@@ -4,7 +4,7 @@ import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import './styles.css'
 import { Arrow, Cursor, Nav, reduced, useSite } from './shared'
-import { LANDING_URL, MARE_URL, WHATSAPP } from './data'
+import { INSTAGRAM, INSTAGRAM_HANDLE, LANDING_URL, MARE_URL, WHATSAPP } from './data'
 
 gsap.registerPlugin(SplitText)
 
@@ -152,12 +152,13 @@ function Case() {
               <h2 className="display">Quer um site assim?</h2>
             </div>
             <div className="cta-wrap" data-reveal>
-              <a className="btn big" data-magnetic href={WHATSAPP} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp <Arrow /></a>
-              <a className="btn ghost big" data-magnetic href={LANDING_URL} target="_blank" rel="noopener noreferrer">Ver serviços e preços</a>
+              <a className="btn big" data-magnetic href={LANDING_URL} target="_blank" rel="noopener noreferrer">Monte seu orçamento <Arrow /></a>
+              <a className="btn ghost big" data-magnetic href={WHATSAPP} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
               <a className="btn ghost big" href="/#projetos">Outros projetos</a>
             </div>
             <footer className="foot">
               <span>© 2026 Cassiano Jorge, Recife-PE</span>
+              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram {INSTAGRAM_HANDLE}</a>
               <a href="/">Início</a>
             </footer>
           </div>

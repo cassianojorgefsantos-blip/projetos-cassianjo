@@ -1,5 +1,12 @@
 export const LANDING_URL = 'https://ldpages.cassianjo.com.br'
 export const DEMO_BURGER_URL = 'https://burger.cassianjo.com.br'
+// Demo da clínica: o site está sendo construído; se ainda não responder, o card mostra "no ar em breve".
+export const CLINICA_URL = 'https://clinica.cassianjo.com.br'
+// Vazia = selo "em breve". Preencha quando o InfoSênior for ao ar.
+export const INFOSENIOR_URL = ''
+export const EMPAREDADA_URL = 'https://pigame5.itch.io/emparedada'
+export const INSTAGRAM = 'https://www.instagram.com/cassianjo.dev/'
+export const INSTAGRAM_HANDLE = '@cassianjo.dev'
 export const MARE_URL = 'https://barbearia.cassianjo.com.br'
 export const WHATSAPP = 'https://wa.me/5581981399848'
 export const WHATSAPP_TXT = '(81) 98139-9848'
@@ -17,14 +24,17 @@ export type Project = {
   problem: string
   done: string
   stack: string[]
-  img: string
+  img?: string
   img2?: string
   scroll?: boolean
   alt: string
   href?: string
   hrefLabel?: string
   ext?: boolean
-  note?: string
+  live?: string
+  liveLabel?: string
+  badge?: string
+  credit?: string
 }
 
 export const projects: Project[] = [
@@ -43,29 +53,66 @@ export const projects: Project[] = [
     alt: 'Página inicial do site da Barbearia Maré Alta, com cadeiras de barbeiro e o chamado para agendar horário',
     href: '/projetos/barbearia-mare-alta/',
     hrefLabel: 'Ver o caso completo',
+    live: MARE_URL,
+    liveLabel: 'Abrir o site no ar',
   },
   {
-    slug: 'hamburgueria',
+    slug: 'brasa-arretada',
     n: '02',
-    title: 'Demo de hamburgueria',
-    kind: 'Cardápio online com pedido pelo WhatsApp',
+    title: 'Brasa Arretada',
+    kind: 'Demo para restaurantes e lanchonetes',
     problem:
       'Lanchonete que manda o cardápio em foto solta no WhatsApp. O cliente não acha preço, o dono anota pedido na mão.',
     done:
-      'Cardápio com categorias, carrinho e o pedido já montado e enviado pelo WhatsApp do dono. Hero com um hambúrguer em 3D. Marca fictícia, feito como demonstração.',
-    stack: ['TypeScript', 'Three.js', 'GSAP'],
-    img: '/img/demo-burger.jpg',
-    alt: 'Cardápio online da demo de hamburgueria',
-    href: DEMO_BURGER_URL,
-    hrefLabel: 'Abrir a demo',
+      'Cardápio com categorias, carrinho e o pedido já montado e enviado pelo WhatsApp do dono. Tem "monte o seu" e um hambúrguer em 3D que se monta com a rolagem. Marca fictícia, modelo de venda.',
+    stack: ['TypeScript', 'Three.js', 'GSAP', 'Vite'],
+    img: '/img/brasa-home.jpg',
+    img2: '/img/brasa-cardapio.jpg',
+    alt: 'Site da Brasa Arretada, demo de hamburgueria, com o hambúrguer em 3D no topo da página',
+    href: '/projetos/brasa-arretada/',
+    hrefLabel: 'Ver o caso completo',
+    live: DEMO_BURGER_URL,
+    liveLabel: 'Abrir a demo no ar',
+  },
+  {
+    slug: 'orla-estetica',
+    n: '03',
+    title: 'Orla Estética',
+    kind: 'Demo para clínicas e salões',
+    problem:
+      'Clínica que combina procedimento e horário por mensagem. A cliente não sabe o que cada tratamento faz nem quanto tempo leva.',
+    done:
+      'Site com a lista de procedimentos e o pedido de agendamento, no mesmo modelo das outras demos. Marca fictícia, modelo de venda para clínicas e salões.',
+    stack: ['TypeScript', 'GSAP', 'Lenis', 'Vite'],
+    alt: 'Demo da clínica de estética Orla Estética, no ar em breve',
+    href: '/projetos/orla-estetica/',
+    hrefLabel: 'Ver o caso completo',
+    live: CLINICA_URL,
+    liveLabel: 'Abrir a demo',
+    badge: 'No ar em breve',
+  },
+  {
+    slug: 'landing-de-vendas',
+    n: '04',
+    title: 'Landing de vendas',
+    kind: 'O site que vende sites',
+    problem:
+      'Todo cliente pergunta "quanto custa?" e a conversa vira ida e volta de mensagens. Faltava um lugar onde ele mesmo montasse o pedido.',
+    done:
+      'Página com os serviços, os modelos no ar e um simulador de orçamento: o cliente escolhe o tipo de site e os adicionais, vê o total e a entrada, e envia tudo pelo WhatsApp já preenchido.',
+    stack: ['TypeScript', 'GSAP', 'Lenis', 'Vite'],
+    img: '/img/landing-home.jpg',
+    img2: '/img/landing-simulador.jpg',
+    alt: 'Landing de vendas do Cassiano Jorge, com o simulador de orçamento',
+    href: LANDING_URL,
+    hrefLabel: 'Abrir a landing e montar um orçamento',
     ext: true,
-    note: 'Imagem em breve',
   },
   {
     slug: 'dashboard',
-    n: '03',
+    n: '05',
     title: 'Dashboard de orçamento',
-    kind: 'Simulador de preços para clientes',
+    kind: 'Planilhas e dashboards',
     problem:
       'Cliente pede preço e a conversa vira uma ida e volta de mensagens. Faltava um lugar onde ele mesmo montasse o serviço e visse o valor.',
     done:
@@ -76,18 +123,50 @@ export const projects: Project[] = [
     alt: 'Painel de orçamento com serviços, opções e o valor total',
   },
   {
+    slug: 'infosenior',
+    n: '06',
+    title: 'InfoSênior',
+    kind: 'Portal para idosos, feito em 5 dias',
+    problem:
+      'Muito idoso se perde na internet: notícia, entretenimento, documento e saúde ficam em lugares diferentes e cheios de coisa na tela.',
+    done:
+      'Portal simples e legível, com notícias, entretenimento, documentos e saúde num lugar só. Projeto do bootcamp da CESAR School, feito em 5 dias.',
+    stack: ['Python', 'Flask', 'HTML e CSS', 'Trabalho em equipe'],
+    img: '/img/infosenior.jpg',
+    alt: 'Portal InfoSênior para idosos, com notícias, entretenimento, documentos e saúde',
+    ...(INFOSENIOR_URL ? { href: INFOSENIOR_URL, hrefLabel: 'Abrir o portal', ext: true } : { badge: 'Em breve' }),
+  },
+  {
+    slug: 'emparedada',
+    n: '07',
+    title: 'Emparedada',
+    kind: 'Jogo 3D de terror em Unity',
+    problem:
+      'Projeto de curso: um jogo completo feito em equipe, com menu, regras de vitória e derrota e créditos.',
+    done:
+      'Jogo 3D em Unity feito com o time PIGAME5. Minha parte: as mecânicas e a estrutura do projeto na Unity.',
+    stack: ['Unity', 'C#', 'Trabalho em equipe'],
+    img: '/img/emp-menu.jpg',
+    img2: '/img/emp-final.jpg',
+    alt: 'Tela de menu do jogo Emparedada: casa escura, título em vermelho e as opções Jogar, Créditos e Sair',
+    href: EMPAREDADA_URL,
+    hrefLabel: 'Jogar no itch.io',
+    ext: true,
+    credit: 'Imagens: página do jogo no itch.io. Jogo do time PIGAME5.',
+  },
+  {
     slug: 'instagram',
-    n: '04',
+    n: '08',
     title: 'Conteúdo para Instagram',
     kind: 'Fotos tratadas e Reels de carros',
     problem:
-      'Revenda de carros com fotos de celular, sem padrão, e sem vídeo. O perfil não passava confiança.',
+      'Revenda de carros da família que anunciava com fotos soltas de celular, sem padrão visual e sem vídeo.',
     done:
       'Tratamento das fotos, carrosséis com identidade fixa e Reels editados, sempre sem placa, quilometragem ou preço aparecendo.',
     stack: ['Edição de foto', 'Edição de vídeo', 'Carrossel', 'Reels'],
     img: '/img/insta-1.jpg',
-    alt: 'Carrossel de carros para o Instagram de uma revenda',
-    note: 'Imagens em breve',
+    img2: '/img/insta-2.jpg',
+    alt: 'Fotos de um carro tratadas para um carrossel de Instagram, sem placa, quilometragem ou preço',
   },
 ]
 

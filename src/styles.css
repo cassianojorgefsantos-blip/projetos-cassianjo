@@ -269,3 +269,9 @@ section { position: relative; }
 .hero h1, .case-hero h1 { line-height: 1.08; }
 .hero h1 .l + .l, .case-hero h1 .l + .l { margin-top: -.14em; }
 .hero h1 { padding-top: calc(140px - .08em); }
+
+.card .soon { justify-self: start; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; border: 1.5px solid currentColor; color: var(--ember-d); }
+.card .credit { color: var(--mute-d); font-size: 13px; line-height: 1.4; }
+.cap-note { font-size: 14px; color: var(--mute-d); margin-top: 8px; }
+.shot .ph-big { aspect-ratio: 16/10; display: grid; place-content: center; gap: 10px; text-align: center; background: repeating-linear-gradient(135deg, #15191a 0 14px, #121516 14px 28px); color: var(--mute); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; }
+.shot .ph-big b { font-family: var(--display); font-size: clamp(28px, 4vw, 56px); letter-spacing: -.03em; color: var(--paper); text-transform: none; }
