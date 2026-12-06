@@ -8,7 +8,7 @@ import { CLINICA_URL, DEMO_BURGER_URL, INSTAGRAM, INSTAGRAM_HANDLE, LANDING_URL,
 
 gsap.registerPlugin(SplitText)
 
-type ShotT = { src?: string; alt: string; cap: string }
+type ShotT = { src: string; alt: string; cap: string }
 type Chapter = {
   title: string
   lead: string
@@ -24,7 +24,6 @@ type CaseData = {
   stack: string
   url: string
   urlLabel: string
-  soon?: boolean
   cover: ShotT
   chapters: Chapter[]
   tags: string[]
@@ -34,11 +33,7 @@ type CaseData = {
 const Shot = ({ src, alt, cap }: ShotT) => (
   <figure>
     <div className="shot" data-parallax-wrap>
-      {src ? (
-        <img src={src} alt={alt} loading="lazy" decoding="async" width={1600} height={1000} />
-      ) : (
-        <div className="ph-big" role="img" aria-label={alt}><b>Orla Estética</b><span>No ar em breve</span></div>
-      )}
+      <img src={src} alt={alt} loading="lazy" decoding="async" width={1600} height={1000} />
     </div>
     <figcaption className="cap">{cap}</figcaption>
   </figure>
@@ -104,49 +99,57 @@ const CASES: Record<string, CaseData> = {
   },
   'orla-estetica': {
     name: ['Orla', 'Estética'],
-    what: 'Site de clínica de estética com procedimentos e pedido de agendamento, modelo para clínicas e salões. Marca fictícia, feita como demonstração.',
-    stack: 'React, TypeScript, Vite',
+    what: 'Site de clínica de estética com procedimentos filtráveis e mensagem de avaliação pronta para o WhatsApp, modelo para clínicas e salões. Marca fictícia, feita como demonstração.',
+    stack: 'TypeScript, GSAP, Lenis, Vite',
     url: CLINICA_URL,
     urlLabel: 'clinica.cassianjo.com.br',
-    soon: true,
-    cover: { alt: 'Demo da Orla Estética, no ar em breve', cap: '' },
-    tags: ['React', 'TypeScript', 'Vite'],
-    ctaLabel: 'Abrir a demo',
+    cover: { src: '/img/orla-home.jpg', alt: 'Página inicial da Orla Estética: título "Cuidado com a pele e o corpo, no ritmo da orla" e foto de uma sala de atendimento', cap: '' },
+    tags: ['TypeScript', 'GSAP', 'Lenis', 'Vite'],
+    ctaLabel: 'Abrir a demo no ar',
     chapters: [
       {
         title: 'O problema do dono',
-        lead: 'A cliente quer saber o que cada procedimento faz e quando tem horário.',
-        body: ['Clínica e salão costumam explicar procedimento e combinar horário por mensagem, uma conversa de cada vez. A cliente fica sem saber quanto tempo leva, e o dono repete as mesmas respostas todo dia. O site precisa explicar com clareza e deixar o pedido de horário a um toque.'],
+        lead: 'A cliente quer saber o que cada procedimento é e quanto tempo leva, antes de marcar.',
+        body: ['Clínica e salão costumam explicar procedimento e combinar horário por mensagem, uma conversa de cada vez. A cliente fica sem saber a duração e a faixa de valor, e a recepção repete as mesmas respostas todo dia. Em estética ainda há um cuidado a mais: nada de prometer resultado nem mostrar antes e depois. O site precisa informar com clareza e deixar o primeiro contato pronto.'],
         steps: [
           ['Quem usa:', 'a cliente, quase sempre pelo celular.'],
-          ['O que ela faz:', 'vê os procedimentos e pede um horário.'],
-          ['O que o dono ganha:', 'menos conversa repetida e pedidos mais organizados.'],
+          ['O que ela faz:', 'olha os procedimentos, escolhe os que interessam e pede uma avaliação.'],
+          ['O que a clínica ganha:', 'uma mensagem organizada, com procedimentos, dia e período de preferência.'],
         ],
       },
       {
         title: 'O que o site faz',
-        lead: 'Procedimentos claros e um caminho curto até o agendamento.',
+        lead: 'Da lista de procedimentos à mensagem pronta, sem cadastro.',
         steps: [
-          ['Procedimentos.', 'Lista dos tratamentos com descrição simples.'],
-          ['Pedido de agendamento.', 'A cliente escolhe o procedimento e manda o pedido de horário.'],
-          ['Ação principal à vista.', 'O botão de agendar fica no topo, no menu e no fim da página.'],
+          ['18 procedimentos de exemplo.', 'Faciais, corporais, depilação a laser e bem-estar, cada um com descrição, duração e "a partir de" (valores de exemplo, marcados como tal).'],
+          ['Filtro por área e por duração.', 'A cliente reduz a lista por categoria e por tempo, e o contador atualiza.'],
+          ['Monte sua avaliação.', 'Ela inclui procedimentos, escolhe o dia e o período, informa o nome se quiser, e o site escreve a mensagem, com prévia.'],
+          ['WhatsApp ou copiar.', 'Um botão abre o WhatsApp com o texto pronto; outro copia a mensagem. Na demo o número é fictício.'],
+          ['Aberto agora.', 'O site confere o horário no fuso de Recife e informa se a clínica está aberta ou fechada.'],
+          ['Equipe só por funções.', 'A página mostra funções (biomédica esteta, fisioterapeuta dermatofuncional, esteticista, recepção), sem nomes nem fotos de pessoas.'],
         ],
-        shots: [{ alt: 'Demo da Orla Estética, no ar em breve', cap: 'Print da demo entra assim que ela for ao ar' }],
+        shots: [
+          { src: '/img/orla-procedimentos.jpg', alt: 'Lista de procedimentos da Orla Estética com filtros por área e duração', cap: 'Procedimentos com filtro' },
+          { src: '/img/orla-mobile.jpg', alt: 'Orla Estética no celular', cap: 'No celular' },
+        ],
       },
       {
         title: 'Por trás das telas',
-        lead: 'Mesmo padrão de qualidade das outras demos.',
+        lead: 'A mensagem é montada no navegador, e o texto é cuidadoso.',
+        shots: [{ src: '/img/orla-avaliacao.jpg', alt: 'Seção Monte sua avaliação com procedimentos marcados, dia, período e a prévia da mensagem do WhatsApp', cap: 'Monte sua avaliação, com a prévia da mensagem' }],
         list: [
-          ['React e TypeScript', 'Componentes tipados, fáceis de adaptar para outra clínica.'],
-          ['Pensado para o celular', 'Layout fluido e leve, para abrir bem pelo WhatsApp.'],
-          ['Acessibilidade', 'Contraste, foco no teclado e movimento reduzido para quem prefere.'],
-          ['Segurança', 'Política de conteúdo sem script inline e cabeçalhos de segurança.'],
+          ['Mensagem no navegador', 'Procedimentos, dia e período viram texto e link do WhatsApp no próprio aparelho. Não há banco, login nem envio a servidor.'],
+          ['Aviso de demonstração', 'O site diz que os valores são exemplos e que nenhuma mensagem chega a uma clínica real.'],
+          ['Sem antes e depois', 'Nenhum resultado é prometido antes da avaliação, e o texto diz que resultados variam de pessoa para pessoa.'],
+          ['GSAP e Lenis', 'Entrada do título, revelação na rolagem e rolagem suave, com o movimento desligado para quem prefere menos.'],
+          ['Mapa sob controle', 'O mapa de Boa Viagem é um incorporado do OpenStreetMap, liberado na política de conteúdo (CSP) só para esse endereço.'],
+          ['Fotos com crédito', 'As fotos de banco livre têm crédito no rodapé, com licença e link.'],
         ],
       },
       {
         title: 'Link',
-        lead: 'A demo está sendo finalizada e entra no ar em breve.',
-        body: ['É uma marca fictícia, feita para mostrar como ficaria o site da sua clínica ou do seu salão.'],
+        lead: 'No ar, para abrir no celular e montar uma avaliação de teste.',
+        body: ['É uma marca fictícia: serve de modelo para mostrar como ficaria o site da sua clínica ou do seu salão. Não há atendimento nem mensagens reais.'],
       },
     ],
   },
@@ -183,7 +186,7 @@ function Case({ d }: { d: CaseData }) {
               <div><dt>O que é</dt><dd>{d.what}</dd></div>
               <div><dt>Feito por</dt><dd>Cassiano Jorge, do briefing ao site no ar</dd></div>
               <div><dt>Tecnologias</dt><dd>{d.stack}</dd></div>
-              <div><dt>{d.soon ? 'Endereço' : 'No ar'}</dt><dd>{d.soon ? <>{d.urlLabel} (no ar em breve)</> : <a href={d.url} target="_blank" rel="noopener noreferrer">{d.urlLabel}</a>}</dd></div>
+              <div><dt>No ar</dt><dd><a href={d.url} target="_blank" rel="noopener noreferrer">{d.urlLabel}</a></dd></div>
             </dl>
           </div>
         </section>
@@ -191,9 +194,7 @@ function Case({ d }: { d: CaseData }) {
         <section className="case-cover">
           <div className="wrap">
             <div className="media" data-clip>
-              {d.cover.src
-                ? <img className="img1" src={d.cover.src} alt={d.cover.alt} width={1600} height={1000} />
-                : <div className="ph" role="img" aria-label={d.cover.alt}><b>{nm}</b><span>No ar em breve</span></div>}
+              <img className="img1" src={d.cover.src} alt={d.cover.alt} width={1600} height={1000} />
             </div>
           </div>
         </section>

@@ -1,9 +1,7 @@
 export const LANDING_URL = 'https://ldpages.cassianjo.com.br'
 export const DEMO_BURGER_URL = 'https://burger.cassianjo.com.br'
-// Demo da clínica: o site está sendo construído; se ainda não responder, o card mostra "no ar em breve".
 export const CLINICA_URL = 'https://clinica.cassianjo.com.br'
-// Vazia = selo "em breve". Preencha quando o InfoSênior for ao ar.
-export const INFOSENIOR_URL = ''
+export const INFOSENIOR_URL = 'https://infosenior.cassianjo.com.br'
 export const EMPAREDADA_URL = 'https://pigame5.itch.io/emparedada'
 export const INSTAGRAM = 'https://www.instagram.com/cassianjo.dev/'
 export const INSTAGRAM_HANDLE = '@cassianjo.dev'
@@ -82,14 +80,15 @@ export const projects: Project[] = [
     problem:
       'Clínica que combina procedimento e horário por mensagem. A cliente não sabe o que cada tratamento faz nem quanto tempo leva.',
     done:
-      'Site com a lista de procedimentos e o pedido de agendamento, no mesmo modelo das outras demos. Marca fictícia, modelo de venda para clínicas e salões.',
+      'Site com 18 procedimentos de exemplo, filtro por área e duração, e a mensagem de avaliação montada para o WhatsApp. Marca fictícia, modelo de venda para clínicas e salões.',
     stack: ['TypeScript', 'GSAP', 'Lenis', 'Vite'],
-    alt: 'Demo da clínica de estética Orla Estética, no ar em breve',
+    img: '/img/orla-home.jpg',
+    img2: '/img/orla-avaliacao.jpg',
+    alt: 'Site da Orla Estética, demo de clínica de estética, com a lista de procedimentos e a montagem da mensagem de avaliação',
     href: '/projetos/orla-estetica/',
     hrefLabel: 'Ver o caso completo',
     live: CLINICA_URL,
     liveLabel: 'Abrir a demo',
-    badge: 'No ar em breve',
   },
   {
     slug: 'landing-de-vendas',
@@ -144,7 +143,7 @@ export const projects: Project[] = [
     problem:
       'Projeto de curso: um jogo completo feito em equipe, com menu, regras de vitória e derrota e créditos.',
     done:
-      'Jogo 3D em Unity feito com o time PIGAME5. Minha parte: as mecânicas e a estrutura do projeto na Unity.',
+      'Jogo 3D em Unity feito com o time PIGAME5. Desenvolvi todo o código e as mecânicas do jogo.',
     stack: ['Unity', 'C#', 'Trabalho em equipe'],
     img: '/img/emp-menu.jpg',
     img2: '/img/emp-final.jpg',
