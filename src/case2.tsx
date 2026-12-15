@@ -4,7 +4,7 @@ import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import './styles.css'
 import { Arrow, Cursor, Nav, reduced, useSite } from './shared'
-import { CLINICA_URL, DEMO_BURGER_URL, INSTAGRAM, INSTAGRAM_HANDLE, LANDING_URL, WHATSAPP } from './data'
+import { CLINICA_URL, DEMO_BURGER_URL, MODA_URL, INSTAGRAM, INSTAGRAM_HANDLE, LANDING_URL, WHATSAPP } from './data'
 
 gsap.registerPlugin(SplitText)
 
@@ -150,6 +150,64 @@ const CASES: Record<string, CaseData> = {
         title: 'Link',
         lead: 'No ar, para abrir no celular e montar uma avaliação de teste.',
         body: ['É uma marca fictícia: serve de modelo para mostrar como ficaria o site da sua clínica ou do seu salão. Não há atendimento nem mensagens reais.'],
+      },
+    ],
+  },
+  alinhavo: {
+    name: ['Alinhavo', 'Moda'],
+    what: 'Site de loja de roupas com catálogo, calculadora de tamanho e sacola que envia o pedido pronto pelo WhatsApp, modelo para lojas de roupa e boutiques. Marca fictícia, feita como demonstração.',
+    stack: 'TypeScript, GSAP, Lenis, Vite, Vercel',
+    url: MODA_URL,
+    urlLabel: 'moda.cassianjo.com.br',
+    cover: { src: '/img/alinhavo-home.webp', alt: 'Página inicial da Alinhavo: título "Roupa leve, feita para o calor do dia a dia" e a foto de uma mulher de vestido branco com uma mala', cap: '' },
+    tags: ['TypeScript', 'GSAP', 'Lenis', 'Vite', 'Vercel'],
+    ctaLabel: 'Abrir a demo no ar',
+    chapters: [
+      {
+        title: 'O problema do dono',
+        lead: 'A cliente quer saber se tem o tamanho e a cor, e o pedido chega sem lista.',
+        body: ['Loja de roupa pequena costuma vender só pelo Instagram e pelo WhatsApp. A cliente pergunta tamanho e cor de cada peça, a dona responde uma a uma, e o pedido chega em mensagens soltas. Na hora de separar a peça, falta o tamanho, a cor ou a forma de receber. O site precisa mostrar o que existe, ajudar a escolher o tamanho e entregar o pedido organizado.'],
+        steps: [
+          ['Quem usa:', 'a cliente, quase sempre pelo celular, vindo do Instagram.'],
+          ['O que ela faz:', 'filtra as peças, escolhe cor e tamanho e monta a sacola.'],
+          ['O que a loja ganha:', 'uma mensagem com as peças, tamanhos, cores, quantidades, total e a forma de receber.'],
+        ],
+      },
+      {
+        title: 'O que o site faz',
+        lead: 'Do catálogo ao pedido pronto, sem cadastro.',
+        steps: [
+          ['Catálogo com filtros.', '16 peças de exemplo, com filtro por categoria, tamanho, cor e faixa de preço, e ordem por novidades ou preço. No celular, os filtros ficam numa gaveta que sobe de baixo.'],
+          ['Vista rápida.', 'Fotos, escolha de cor e tamanho, com os tamanhos esgotados riscados.'],
+          ['Descubra seu tamanho.', 'A cliente escolhe feminino ou masculino, digita as medidas em centímetros e recebe o tamanho sugerido, com a explicação e a tabela de referência à vista. O resultado fica guardado e já vem marcado na vista rápida.'],
+          ['Sacola.', 'Quantidade, remover, total e escolha entre retirar na loja e entrega. Fica guardada no aparelho.'],
+          ['Pedir pelo WhatsApp.', 'Um botão abre a conversa com a lista pronta, com tamanho, cor, quantidade, preço e total. Na demo o número é fictício.'],
+        ],
+        shots: [
+          { src: '/img/alinhavo-calculadora.webp', alt: 'Janela Descubra seu tamanho com as medidas de busto, cintura e quadril e o tamanho M sugerido', cap: 'Descubra seu tamanho, com a explicação do resultado' },
+          { src: '/img/alinhavo-sacola.webp', alt: 'Sacola da Alinhavo no celular, com duas peças, a escolha entre retirar na loja e entrega, o total e o botão Pedir pelo WhatsApp', cap: 'A sacola no celular' },
+        ],
+      },
+      {
+        title: 'Por trás das telas',
+        lead: 'O lookbook anda para o lado, e cada look vira pedido.',
+        shots: [
+          { src: '/img/alinhavo-lookbook.webp', alt: 'Lookbook da Alinhavo com a rolagem horizontal, o look 03 com três peças e o botão Comprar o look', cap: 'Lookbook com "Comprar o look"' },
+          { src: '/img/alinhavo-mobile.webp', alt: 'Alinhavo no celular, com o botão fixo Montar minha sacola', cap: 'No celular' },
+        ],
+        list: [
+          ['Lookbook com rolagem horizontal', 'Cinco looks passam de lado enquanto a página rola, feito com GSAP e ScrollTrigger. "Comprar o look" coloca as peças do look na sacola.'],
+          ['Menos movimento, mesma função', 'No celular e para quem prefere menos movimento (prefers-reduced-motion), o lookbook vira um carrossel simples com encaixe ao deslizar.'],
+          ['Sacola no aparelho', 'As peças e a escolha de retirar ou entrega ficam no navegador. Não há banco, login nem envio a servidor.'],
+          ['Aviso de demonstração', 'O site diz que é uma marca fictícia, que os preços são de exemplo e que nenhum pedido chega a uma loja real. Fica fora das buscas (noindex).'],
+          ['GSAP e Lenis', 'Entrada do título, revelação na rolagem e rolagem suave, com o movimento desligado para quem prefere menos.'],
+          ['Fotos com crédito', 'As fotos são de banco livre, e a página de créditos do site traz autor, link e licença de cada uma.'],
+        ],
+      },
+      {
+        title: 'Link',
+        lead: 'No ar, para abrir no celular e montar uma sacola de teste.',
+        body: ['É uma marca fictícia: serve de modelo para mostrar como ficaria o site da sua loja de roupas, calçados ou acessórios. Não há venda nem pedidos reais.'],
       },
     ],
   },

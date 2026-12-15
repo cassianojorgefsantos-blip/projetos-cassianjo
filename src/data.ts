@@ -1,6 +1,7 @@
 export const LANDING_URL = 'https://ldpages.cassianjo.com.br'
 export const DEMO_BURGER_URL = 'https://burger.cassianjo.com.br'
 export const CLINICA_URL = 'https://clinica.cassianjo.com.br'
+export const MODA_URL = 'https://moda.cassianjo.com.br'
 export const INFOSENIOR_URL = 'https://infosenior.cassianjo.com.br'
 export const EMPAREDADA_URL = 'https://pigame5.itch.io/emparedada'
 export const INSTAGRAM = 'https://www.instagram.com/cassianjo.dev/'
@@ -91,8 +92,26 @@ export const projects: Project[] = [
     liveLabel: 'Abrir a demo',
   },
   {
-    slug: 'landing-de-vendas',
+    slug: 'alinhavo',
     n: '04',
+    title: 'Alinhavo',
+    kind: 'Demo para lojas de roupa e boutiques',
+    problem:
+      'Loja de roupa que vende só pelo Instagram e pelo WhatsApp. A cliente pergunta tamanho e cor peça por peça, e o pedido chega solto, sem lista.',
+    done:
+      'Catálogo com filtros, calculadora "Descubra seu tamanho" e uma sacola que manda o pedido pronto pelo WhatsApp. Lookbook com rolagem horizontal e "Comprar o look". Marca fictícia, modelo de venda.',
+    stack: ['TypeScript', 'GSAP', 'Lenis', 'Vite', 'Vercel'],
+    img: '/img/alinhavo-home.webp',
+    img2: '/img/alinhavo-lookbook.webp',
+    alt: 'Site da Alinhavo, demo de loja de roupas, com o título "Roupa leve, feita para o calor do dia a dia" e a foto de uma mulher de vestido branco',
+    href: '/projetos/alinhavo/',
+    hrefLabel: 'Ver o caso completo',
+    live: MODA_URL,
+    liveLabel: 'Abrir a demo',
+  },
+  {
+    slug: 'landing-de-vendas',
+    n: '05',
     title: 'Landing de vendas',
     kind: 'O site que vende sites',
     problem:
@@ -109,7 +128,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'dashboard',
-    n: '05',
+    n: '06',
     title: 'Dashboard de orçamento',
     kind: 'Planilhas e dashboards',
     problem:
@@ -123,7 +142,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'infosenior',
-    n: '06',
+    n: '07',
     title: 'InfoSênior',
     kind: 'Portal para idosos, feito em 5 dias',
     problem:
@@ -137,7 +156,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'emparedada',
-    n: '07',
+    n: '08',
     title: 'Emparedada',
     kind: 'Jogo 3D de terror em Unity',
     problem:
@@ -155,7 +174,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'instagram',
-    n: '08',
+    n: '09',
     title: 'Conteúdo para Instagram',
     kind: 'Fotos tratadas e Reels de carros',
     problem:

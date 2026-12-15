@@ -12,6 +12,7 @@ export default defineConfig({
         mare: resolve(import.meta.dirname, 'projetos/barbearia-mare-alta/index.html'),
         brasa: resolve(import.meta.dirname, 'projetos/brasa-arretada/index.html'),
         orla: resolve(import.meta.dirname, 'projetos/orla-estetica/index.html'),
+        alinhavo: resolve(import.meta.dirname, 'projetos/alinhavo/index.html'),
       },
     },
   },

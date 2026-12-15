@@ -131,14 +131,15 @@ function Projects() {
       <div className="wrap">
         <div className="sec-head" data-reveal>
           <h2 className="display">Projetos em destaque</h2>
-          <span className="count">08 trabalhos</span>
+          <span className="count">09 trabalhos</span>
         </div>
         <div className="cards">
           <Card p={projects[0]} cls="wide" />
           <Card p={projects[1]} cls="wide rev" />
           <Card p={projects[2]} cls="wide" />
           <Card p={projects[3]} cls="wide rev" />
-          {projects.slice(4).map((p) => <Card key={p.slug} p={p} cls="" />)}
+          <Card p={projects[4]} cls="wide" />
+          {projects.slice(5).map((p) => <Card key={p.slug} p={p} cls="" />)}
         </div>
       </div>
     </section>
