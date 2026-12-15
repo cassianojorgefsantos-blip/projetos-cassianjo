@@ -156,11 +156,11 @@ const CASES: Record<string, CaseData> = {
   alinhavo: {
     name: ['Alinhavo', 'Moda'],
     what: 'Site de loja de roupas com catálogo, calculadora de tamanho e sacola que envia o pedido pronto pelo WhatsApp, modelo para lojas de roupa e boutiques. Marca fictícia, feita como demonstração.',
-    stack: 'TypeScript, GSAP, Lenis, Vite, Vercel',
+    stack: 'TypeScript, Three.js, GSAP, Lenis, Vite, Vercel',
     url: MODA_URL,
     urlLabel: 'moda.cassianjo.com.br',
-    cover: { src: '/img/alinhavo-home.webp', alt: 'Página inicial da Alinhavo: título "Roupa leve, feita para o calor do dia a dia" e a foto de uma mulher de vestido branco com uma mala', cap: '' },
-    tags: ['TypeScript', 'GSAP', 'Lenis', 'Vite', 'Vercel'],
+    cover: { src: '/img/alinhavo-home.webp', alt: 'Página inicial da Alinhavo: a cortina de veludo verde aberta, a arara de latão em 3D com as peças e quatro etiquetas de atalho', cap: '' },
+    tags: ['TypeScript', 'Three.js', 'GSAP', 'Lenis', 'Vite', 'Vercel'],
     ctaLabel: 'Abrir a demo no ar',
     chapters: [
       {
@@ -184,16 +184,41 @@ const CASES: Record<string, CaseData> = {
           ['Pedir pelo WhatsApp.', 'Um botão abre a conversa com a lista pronta, com tamanho, cor, quantidade, preço e total. Na demo o número é fictício.'],
         ],
         shots: [
-          { src: '/img/alinhavo-calculadora.webp', alt: 'Janela Descubra seu tamanho com as medidas de busto, cintura e quadril e o tamanho M sugerido', cap: 'Descubra seu tamanho, com a explicação do resultado' },
+          { src: '/img/alinhavo-calculadora.webp', alt: 'Seção Descubra seu tamanho sobre fundo verde veludo, com as medidas de busto, cintura e quadril, o tamanho M sugerido e a tabela de referência', cap: 'Descubra seu tamanho, com a explicação do resultado' },
           { src: '/img/alinhavo-sacola.webp', alt: 'Sacola da Alinhavo no celular, com duas peças, a escolha entre retirar na loja e entrega, o total e o botão Pedir pelo WhatsApp', cap: 'A sacola no celular' },
+        ],
+      },
+      {
+        title: 'O provador em 3D',
+        lead: 'A página abre numa cortina de veludo que se abre ao rolar e revela uma arara que gira.',
+        body: ['O topo do site é um provador. A cortina verde está fechada, com a marca e o título por cima. Conforme a pessoa rola, as duas metades se franzem para os lados e aparece uma arara de latão com cabides que seguram as peças da loja. A arara gira com a rolagem, e quatro etiquetas de papel, penduradas por um fio de giz, levam às seções do site.'],
+        shots: [
+          { src: '/img/alinhavo-provador.webp', alt: 'Início da Alinhavo com a cortina de veludo verde fechada, a marca bordada em giz e o título "Entre e prove."', cap: 'A cortina fechada, antes de rolar' },
+        ],
+        list: [
+          ['Cortina em shader', 'As dobras do veludo são feitas deslocando os vértices de um plano dentro de um shader. A luz muda nas dobras e as duas metades se comprimem para as laterais conforme o progresso da rolagem.'],
+          ['Arara em Three.js', 'Cabides, aro e peças são montados em código, com as fotos do catálogo como cartões. Nenhum arquivo 3D é baixado.'],
+          ['Carregada depois do primeiro paint', 'O título e a cortina fechada são HTML e CSS e aparecem primeiro. O Three.js só é importado depois que a página já desenhou.'],
+          ['Etiquetas em HTML', 'As etiquetas ficam sobre o canvas, seguem os cabides e são links comuns. Funcionam com teclado e leitor de tela e rolam até a seção.'],
+          ['Versão leve', 'Em aparelho fraco ou sem WebGL, a cortina abre em CSS e entra uma imagem da arara no lugar da cena. Com prefers-reduced-motion não há animação: o provador já aparece aberto.'],
+          ['No celular', 'A cena usa resolução menor, limita a taxa de quadros e para de desenhar quando o hero sai da tela.'],
+        ],
+      },
+      {
+        title: 'A identidade',
+        lead: 'A logo vem da costura: um fio de giz que passa pelas letras e termina numa agulha.',
+        body: ['A primeira versão tinha só o nome escrito, em azul e branco. A nova identidade é de ateliê: linho, carvão, verde veludo e o amarelo do giz de alfaiate. O pespontado em giz aparece na logo, nos divisores entre seções, nas etiquetas e nos botões. Os títulos usam a serifa Bodoni Moda, e o texto continua em Work Sans, tudo hospedado no próprio site.'],
+        list: [
+          ['Logo com costura', 'O fio tracejado entra pela esquerda, costura por baixo das letras e termina numa agulha. O pingo do "i" é a cabeça de um alfinete. Ela é um SVG, e o fio se desenha uma vez quando a página carrega.'],
+          ['Cores por função', 'A calculadora é em veludo, o lookbook em carvão e o restante em linho, com o giz como destaque sobre os fundos escuros.'],
         ],
       },
       {
         title: 'Por trás das telas',
         lead: 'O lookbook anda para o lado, e cada look vira pedido.',
         shots: [
-          { src: '/img/alinhavo-lookbook.webp', alt: 'Lookbook da Alinhavo com a rolagem horizontal, o look 03 com três peças e o botão Comprar o look', cap: 'Lookbook com "Comprar o look"' },
-          { src: '/img/alinhavo-mobile.webp', alt: 'Alinhavo no celular, com o botão fixo Montar minha sacola', cap: 'No celular' },
+          { src: '/img/alinhavo-lookbook.webp', alt: 'Lookbook da Alinhavo em fundo carvão, com a rolagem horizontal, o look 03 com três peças e o botão Comprar o look', cap: 'Lookbook com "Comprar o look"' },
+          { src: '/img/alinhavo-mobile.webp', alt: 'Alinhavo no celular, com a arara de latão e as quatro etiquetas de atalho no fim do hero', cap: 'No celular, o fim do hero com as etiquetas' },
         ],
         list: [
           ['Lookbook com rolagem horizontal', 'Cinco looks passam de lado enquanto a página rola, feito com GSAP e ScrollTrigger. "Comprar o look" coloca as peças do look na sacola.'],

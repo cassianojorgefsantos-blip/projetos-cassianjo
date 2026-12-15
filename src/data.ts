@@ -99,11 +99,11 @@ export const projects: Project[] = [
     problem:
       'Loja de roupa que vende só pelo Instagram e pelo WhatsApp. A cliente pergunta tamanho e cor peça por peça, e o pedido chega solto, sem lista.',
     done:
-      'Catálogo com filtros, calculadora "Descubra seu tamanho" e uma sacola que manda o pedido pronto pelo WhatsApp. Lookbook com rolagem horizontal e "Comprar o look". Marca fictícia, modelo de venda.',
-    stack: ['TypeScript', 'GSAP', 'Lenis', 'Vite', 'Vercel'],
+      'Abre num provador em 3D: ao rolar, a cortina de veludo se abre e mostra uma arara que gira com as peças. Depois vêm o catálogo com filtros, a calculadora "Descubra seu tamanho", o lookbook e uma sacola que manda o pedido pronto pelo WhatsApp. Marca fictícia, modelo de venda.',
+    stack: ['TypeScript', 'Three.js', 'GSAP', 'Lenis', 'Vite', 'Vercel'],
     img: '/img/alinhavo-home.webp',
     img2: '/img/alinhavo-lookbook.webp',
-    alt: 'Site da Alinhavo, demo de loja de roupas, com o título "Roupa leve, feita para o calor do dia a dia" e a foto de uma mulher de vestido branco',
+    alt: 'Site da Alinhavo, demo de loja de roupas: a cortina de veludo verde aberta e a arara de latão em 3D com as peças e as etiquetas de atalho',
     href: '/projetos/alinhavo/',
     hrefLabel: 'Ver o caso completo',
     live: MODA_URL,
