@@ -177,7 +177,7 @@ function About() {
               Hoje eu cuido do trabalho inteiro: conversa, desenho, código, o site no ar e a segurança. Você fala comigo, não com uma fila.
             </p>
             <dl className="facts">
-              <div><dt>Formação</dt><dd>Programação de Jogos Digitais, ETE Cícero Dias</dd></div>
+              <div><dt>Formação</dt><dd>Programação de Jogos Digitais, ETE Cícero Dias</dd><dd>Monitor, Programa Monitoria PE (2026)</dd></div>
               <div><dt>Mora em</dt><dd>Recife, Pernambuco</dd></div>
               <div><dt>Trabalho</dt><dd>Sites, sistemas e painéis</dd></div>
             </dl>
@@ -196,13 +196,16 @@ function About() {
   )
 }
 
+/** 31/01/2027 23:59:59 em Recife. Depois disso a chamada some sozinha. */
+const PROMO_FIM = Date.parse('2027-01-31T23:59:59.999-03:00')
+
 function Offer() {
   return (
     <section className="offer sec-pad" id="oferta">
       <div className="wrap">
         <div className="sec-head" data-reveal>
           <h2 className="display">O que eu ofereço</h2>
-          <span className="count">Preço de lançamento</span>
+          <span className="count">{Date.now() <= PROMO_FIM ? 'Promoção de Verão' : 'Preço de lançamento'}</span>
         </div>
         <div className="offer-grid">
           <ol data-reveal>
@@ -213,6 +216,11 @@ function Offer() {
             <li>Reforma e manutenção <small>seu site de pé e rápido</small></li>
           </ol>
           <div className="offer-side" data-reveal>
+            {Date.now() <= PROMO_FIM && (
+              <a className="promo" href={`${LANDING_URL}/#orcamento`} target="_blank" rel="noopener noreferrer">
+                Promoção de Verão nos sites até 31/01/2027 <Arrow />
+              </a>
+            )}
             <p>Quer um site assim? Escolha o tipo de site e os adicionais, veja o total e envie pelo WhatsApp.</p>
             <a className="btn dark" data-magnetic href={LANDING_URL} target="_blank" rel="noopener noreferrer">
               Quer um site assim? Monte seu orçamento <Arrow />
