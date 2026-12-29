@@ -13,6 +13,7 @@ export default defineConfig({
         brasa: resolve(import.meta.dirname, 'projetos/brasa-arretada/index.html'),
         orla: resolve(import.meta.dirname, 'projetos/orla-estetica/index.html'),
         alinhavo: resolve(import.meta.dirname, 'projetos/alinhavo/index.html'),
+        cobogo: resolve(import.meta.dirname, 'projetos/cobogo/index.html'),
       },
     },
   },

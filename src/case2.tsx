@@ -4,7 +4,7 @@ import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import './styles.css'
 import { Arrow, Cursor, Nav, reduced, useSite } from './shared'
-import { CLINICA_URL, DEMO_BURGER_URL, MODA_URL, INSTAGRAM, INSTAGRAM_HANDLE, LANDING_URL, WHATSAPP } from './data'
+import { CLINICA_URL, DEMO_BURGER_URL, MODA_URL, PET_URL, INSTAGRAM, INSTAGRAM_HANDLE, LANDING_URL, WHATSAPP } from './data'
 
 gsap.registerPlugin(SplitText)
 
@@ -233,6 +233,82 @@ const CASES: Record<string, CaseData> = {
         title: 'Link',
         lead: 'No ar, para abrir no celular e montar uma sacola de teste.',
         body: ['É uma marca fictícia: serve de modelo para mostrar como ficaria o site da sua loja de roupas, calçados ou acessórios. Não há venda nem pedidos reais.'],
+      },
+    ],
+  },
+  cobogo: {
+    name: ['Cobogó', 'Pet shop'],
+    what: 'Site de pet shop com clínica veterinária: preço e tempo do banho na hora, consulta, vacina, rações e urgência com a mensagem pronta para o WhatsApp. Marca fictícia, feita como demonstração.',
+    stack: 'TypeScript, Canvas, CSS, Vite, Vercel',
+    url: PET_URL,
+    urlLabel: 'pet.cassianjo.com.br',
+    cover: { src: '/img/cobogo-home.webp', alt: 'Página inicial do Cobogó: um cachorro e um gato em janelas arqueadas sobre um muro de cobogó azul e amarelo, com os botões Ver preço do banho e Avisar uma urgência', cap: '' },
+    tags: ['TypeScript', 'Canvas', 'CSS', 'Vite', 'Vercel'],
+    ctaLabel: 'Abrir a demo no ar',
+    chapters: [
+      {
+        title: 'O problema do dono',
+        lead: 'O tutor quer saber quanto custa e quanto demora, e a loja responde isso o dia inteiro.',
+        body: ['O preço do banho muda com o porte, o pelo e o tipo de tosa. Sem uma tabela à vista, cada tutor pergunta de novo, e o pedido chega sem o porte nem o dia. Quem está com o bicho passando mal precisa de outra coisa: saber se está aberto e avisar que vai chegar.'],
+        steps: [
+          ['Quem usa:', 'o tutor, quase sempre pelo celular.'],
+          ['O que ele faz:', 'escolhe o bicho, o porte e o serviço, vê o preço e o tempo e monta o pedido.'],
+          ['O que a loja ganha:', 'uma mensagem com serviço, porte, extras, dia e o valor visto no site.'],
+        ],
+      },
+      {
+        title: 'O que o site faz',
+        lead: 'Do preço do banho ao aviso de urgência, sem cadastro.',
+        steps: [
+          ['Preço e tempo do banho.', 'Cão ou gato, porte ou pelo, tipo de tosa e extras. O valor muda na hora.'],
+          ['Consulta e vacina.', 'O tutor escolhe o dia e o período, e a mensagem já sai escrita.'],
+          ['Lista da loja.', 'Dez itens de exemplo, com filtro para cão e gato. O tutor marca o que precisa e pergunta se tem.'],
+          ['Urgência.', 'Com a loja aberta, o botão avisa que o tutor está a caminho. Com a loja fechada, o site manda procurar um hospital 24 horas.'],
+          ['Aberto ou fechado.', 'O topo mostra se a loja está aberta naquele momento e a que horas fecha.'],
+        ],
+        shots: [
+          { src: '/img/cobogo-preco.webp', alt: 'Calculadora do banho com cão de porte médio e tosa completa, oito blocos acesos na parede e o valor de R$ 105, cerca de 2 horas', cap: 'Oito blocos acesos: duas horas de banho e tosa' },
+          { src: '/img/cobogo-mensagem.webp', alt: 'Painel no celular com a mensagem de banho e tosa pronta, o preço de R$ 105, cerca de 2 horas, e o botão Copiar mensagem', cap: 'A mensagem pronta, no celular' },
+        ],
+      },
+      {
+        title: 'O muro que mostra o tempo',
+        lead: 'Cada bloco de cobogó vale 15 minutos.',
+        body: ['O cobogó é o bloco vazado criado no Recife, e aqui ele tem função. Na calculadora, cada fileira da parede vale uma hora: um banho de duas horas acende oito blocos. Na cena do banho, os blocos se abrem com a rolagem e revelam o cachorro no chuveiro enquanto o relógio avança.'],
+        shots: [
+          { src: '/img/cobogo-banho.webp', alt: 'Cena do banho em fundo azul: os blocos amarelos se abrem e mostram um cachorro sorrindo no chuveiro, com o relógio em 2h15', cap: 'O banho aparece conforme a página rola' },
+        ],
+      },
+      {
+        title: 'A abertura',
+        lead: 'Um cachorro corre atrás da bola, e o muro se abre atrás dele.',
+        shots: [
+          { src: '/img/cobogo-abertura.webp', alt: 'Abertura do Cobogó: um cachorro azul corre atrás de uma bola de tênis diante de um muro amarelo, que se abre e mostra o site', cap: 'A abertura no meio do caminho' },
+        ],
+        list: [
+          ['Desenhado em código', 'O cachorro tem articulações e galope calculados, desenhados em canvas. Não há vídeo nem GIF para baixar.'],
+          ['Curta e fácil de pular', 'Dura cerca de 2 segundos e sai com um toque. Quem prefere menos movimento (prefers-reduced-motion) não vê a corrida.'],
+        ],
+      },
+      {
+        title: 'Por trás das telas',
+        lead: 'Azul, amarelo e bichos animados, conferidos da tela pequena ao monitor grande.',
+        shots: [
+          { src: '/img/cobogo-loja.webp', alt: 'Seção Pergunte antes de sair de casa, com prateleiras de ração desenhadas, filtros para cão e gato e a lista do cliente ao lado', cap: 'A prateleira e a lista do tutor' },
+          { src: '/img/cobogo-mobile.webp', alt: 'Cobogó no celular, com o horário de hoje, o título, o cachorro e o gato nas janelas e os botões Urgência e Marcar banho no rodapé', cap: 'No celular, urgência e banho sempre à mão' },
+        ],
+        list: [
+          ['Preços conferidos', 'Um teste passa pelas 52 combinações de bicho, porte, serviço e extras e compara preço e tempo com a tabela.'],
+          ['12 tamanhos de tela', 'O site foi conferido de 320 a 1920 pixels de largura, sem rolagem lateral nem texto cortado.'],
+          ['Sem framework', 'A página usa HTML, CSS e TypeScript. A rolagem suave é carregada à parte.'],
+          ['Aviso de demonstração', 'O site diz que a marca, os preços e o endereço são exemplos. A mensagem é montada para copiar e nada chega a uma loja real. Fica fora das buscas (noindex).'],
+          ['Fotos com crédito', 'As fotos são do Pexels, com o link de cada uma no rodapé do site.'],
+        ],
+      },
+      {
+        title: 'Link',
+        lead: 'No ar, para abrir no celular e montar um banho de teste.',
+        body: ['É uma marca fictícia: serve de modelo para mostrar como ficaria o site do seu pet shop ou da sua clínica veterinária. Não há atendimento nem pedidos reais.'],
       },
     ],
   },

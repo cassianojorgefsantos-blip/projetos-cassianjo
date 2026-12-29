@@ -2,6 +2,7 @@ export const LANDING_URL = 'https://ldpages.cassianjo.com.br'
 export const DEMO_BURGER_URL = 'https://burger.cassianjo.com.br'
 export const CLINICA_URL = 'https://clinica.cassianjo.com.br'
 export const MODA_URL = 'https://moda.cassianjo.com.br'
+export const PET_URL = 'https://pet.cassianjo.com.br'
 export const INFOSENIOR_URL = 'https://infosenior.cassianjo.com.br'
 export const EMPAREDADA_URL = 'https://pigame5.itch.io/emparedada'
 export const INSTAGRAM = 'https://www.instagram.com/cassianjo.dev/'
@@ -110,8 +111,26 @@ export const projects: Project[] = [
     liveLabel: 'Abrir a demo',
   },
   {
-    slug: 'landing-de-vendas',
+    slug: 'cobogo',
     n: '05',
+    title: 'Cobogó',
+    kind: 'Demo para pet shops e clínicas veterinárias',
+    problem:
+      'Pet shop que responde o dia inteiro quanto custa o banho e quanto demora. O tutor espera a resposta, e quem tem urgência não acha o caminho.',
+    done:
+      'Abre com um cachorro correndo atrás da bola. O tutor escolhe porte e serviço, e uma parede de blocos acende mostrando o tempo e o preço do banho. Consulta, vacina, ração e urgência também viram mensagem pronta para o WhatsApp. Marca fictícia, modelo de venda.',
+    stack: ['TypeScript', 'Canvas', 'CSS', 'Vite', 'Vercel'],
+    img: '/img/cobogo-home.webp',
+    img2: '/img/cobogo-preco.webp',
+    alt: 'Site do Cobogó, demo de pet shop e veterinária: um cachorro e um gato em janelas arqueadas sobre um muro de cobogó azul e amarelo',
+    href: '/projetos/cobogo/',
+    hrefLabel: 'Ver o caso completo',
+    live: PET_URL,
+    liveLabel: 'Abrir a demo',
+  },
+  {
+    slug: 'landing-de-vendas',
+    n: '06',
     title: 'Landing de vendas',
     kind: 'O site que vende sites',
     problem:
@@ -128,7 +147,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'dashboard',
-    n: '06',
+    n: '07',
     title: 'Dashboard de orçamento',
     kind: 'Planilhas e dashboards',
     problem:
@@ -142,7 +161,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'infosenior',
-    n: '07',
+    n: '08',
     title: 'InfoSênior',
     kind: 'Portal para idosos, feito em 5 dias',
     problem:
@@ -156,7 +175,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'emparedada',
-    n: '08',
+    n: '09',
     title: 'Emparedada',
     kind: 'Jogo 3D de terror em Unity',
     problem:
@@ -174,7 +193,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'instagram',
-    n: '09',
+    n: '10',
     title: 'Conteúdo para Instagram',
     kind: 'Fotos tratadas e Reels de carros',
     problem:
