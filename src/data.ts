@@ -3,6 +3,7 @@ export const DEMO_BURGER_URL = 'https://burger.cassianjo.com.br'
 export const CLINICA_URL = 'https://clinica.cassianjo.com.br'
 export const MODA_URL = 'https://moda.cassianjo.com.br'
 export const PET_URL = 'https://pet.cassianjo.com.br'
+export const ACADEMIA_URL = 'https://academia.cassianjo.com.br'
 export const INFOSENIOR_URL = 'https://infosenior.cassianjo.com.br'
 export const EMPAREDADA_URL = 'https://pigame5.itch.io/emparedada'
 export const INSTAGRAM = 'https://www.instagram.com/cassianjo.dev/'
@@ -129,8 +130,26 @@ export const projects: Project[] = [
     liveLabel: 'Abrir a demo',
   },
   {
-    slug: 'landing-de-vendas',
+    slug: 'brutalter',
     n: '06',
+    title: 'Brutalter',
+    kind: 'Demo para academias e estúdios de treino',
+    problem:
+      'Academia que responde por mensagem, o dia todo, que horas tem aula e quanto custa. Quem nunca treinou nem chega a perguntar.',
+    done:
+      'Abre com um halter de 40 kg quebrando um espelho. A pessoa responde quatro perguntas, ganha um apelido, uma semana de aulas e uma carteirinha para baixar. Grade com o que tem agora, salas, planos e a mensagem de aula teste pronta para copiar. Marca fictícia, modelo de venda.',
+    stack: ['TypeScript', 'Three.js', 'WebGL', 'Lenis', 'Vite', 'Vercel'],
+    img: '/img/brutalter-home.webp',
+    img2: '/img/brutalter-travessia.webp',
+    alt: 'Site do Brutalter, demo de academia: um espelho divide um homem largado na mesa do escritório, em cinza, e outro pronto para levantar a barra, em vermelho',
+    href: '/projetos/brutalter/',
+    hrefLabel: 'Ver o caso completo',
+    live: ACADEMIA_URL,
+    liveLabel: 'Abrir a demo',
+  },
+  {
+    slug: 'landing-de-vendas',
+    n: '07',
     title: 'Landing de vendas',
     kind: 'O site que vende sites',
     problem:
@@ -147,7 +166,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'dashboard',
-    n: '07',
+    n: '08',
     title: 'Dashboard de orçamento',
     kind: 'Planilhas e dashboards',
     problem:
@@ -161,7 +180,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'infosenior',
-    n: '08',
+    n: '09',
     title: 'InfoSênior',
     kind: 'Portal para idosos, feito em 5 dias',
     problem:
@@ -175,7 +194,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'emparedada',
-    n: '09',
+    n: '10',
     title: 'Emparedada',
     kind: 'Jogo 3D de terror em Unity',
     problem:
@@ -193,7 +212,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'instagram',
-    n: '10',
+    n: '11',
     title: 'Conteúdo para Instagram',
     kind: 'Fotos tratadas e Reels de carros',
     problem:

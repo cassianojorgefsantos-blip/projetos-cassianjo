@@ -4,7 +4,7 @@ import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import './styles.css'
 import { Arrow, Cursor, Nav, reduced, useSite } from './shared'
-import { CLINICA_URL, DEMO_BURGER_URL, MODA_URL, PET_URL, INSTAGRAM, INSTAGRAM_HANDLE, LANDING_URL, WHATSAPP } from './data'
+import { CLINICA_URL, DEMO_BURGER_URL, MODA_URL, PET_URL, ACADEMIA_URL, INSTAGRAM, INSTAGRAM_HANDLE, LANDING_URL, WHATSAPP } from './data'
 
 gsap.registerPlugin(SplitText)
 
@@ -309,6 +309,86 @@ const CASES: Record<string, CaseData> = {
         title: 'Link',
         lead: 'No ar, para abrir no celular e montar um banho de teste.',
         body: ['É uma marca fictícia: serve de modelo para mostrar como ficaria o site do seu pet shop ou da sua clínica veterinária. Não há atendimento nem pedidos reais.'],
+      },
+    ],
+  },
+  brutalter: {
+    name: ['Brutalter', 'Academia'],
+    what: 'Site de academia: perguntas que viram apelido, semana de aulas e carteirinha, grade do dia, salas, planos e mensagem de aula teste pronta para copiar. Marca fictícia, feita como demonstração.',
+    stack: 'TypeScript, Three.js, WebGL, Lenis, Vite, Vercel',
+    url: ACADEMIA_URL,
+    urlLabel: 'academia.cassianjo.com.br',
+    cover: { src: '/img/brutalter-home.webp', alt: 'Página inicial do Brutalter: uma linha de espelho divide um homem largado na mesa do escritório, em cinza, e outro com as mãos na barra, em vermelho, com o título Seu outro eu pega pesado', cap: '' },
+    tags: ['TypeScript', 'Three.js', 'WebGL', 'Lenis', 'Vite', 'Vercel'],
+    ctaLabel: 'Abrir a demo no ar',
+    chapters: [
+      {
+        title: 'O problema do dono',
+        lead: 'Horário e preço são perguntados por mensagem, e quem nunca treinou fica só olhando.',
+        body: ['Para escolher uma academia, a pessoa quer saber que aula cabe no dia dela, quanto paga e se vai ficar perdida na primeira vez. Se isso só aparece depois de uma conversa, muita dúvida fica sem ser feita.'],
+        steps: [
+          ['Quem usa:', 'quem está pensando em começar ou voltar a treinar, quase sempre pelo celular.'],
+          ['O que faz:', 'responde quatro perguntas, vê as aulas e os planos e escolhe um horário de aula teste.'],
+          ['O que a academia ganha:', 'uma mensagem pronta, com a aula escolhida.'],
+        ],
+      },
+      {
+        title: 'O que o site faz',
+        lead: 'O espelho separa a rotina, em cinza, do Brutalter, em vermelho: a mesma pessoa, só que treinando.',
+        steps: [
+          ['Linha do espelho.', 'A pessoa arrasta a divisão no topo, e ela solta faíscas. Também funciona pelas setas do teclado.'],
+          ['Solte seu Brutalter.', 'Quatro perguntas, 16 apelidos possíveis e uma semana de aulas montada com as respostas.'],
+          ['Grade do dia.', 'Mostra a aula que está acontecendo ou a próxima, com filtro por tipo.'],
+          ['Salas e planos.', 'Fotos com pontos de toque e preços de exemplo que mudam entre mês a mês e 12 meses.'],
+          ['Aula teste.', 'A mensagem sai escrita, com a aula e o apelido, para copiar.'],
+        ],
+        shots: [
+          { src: '/img/brutalter-apelido.webp', alt: 'Resultado das perguntas: o apelido Procrastinocaute em letras grandes, a semana de aulas e a prévia da carteirinha', cap: 'Apelido, semana e carteirinha' },
+          { src: '/img/brutalter-grade.webp', alt: 'Seção Hoje na Brutalter em fundo vermelho, com os dias da semana, o filtro por tipo e a lista de aulas em letras grandes', cap: 'A grade abre no dia de hoje' },
+        ],
+      },
+      {
+        title: 'A abertura',
+        lead: 'Um halter de 40 kg acerta o espelho, e os cacos caem mostrando o site.',
+        shots: [
+          { src: '/img/brutalter-abertura.webp', alt: 'Três momentos da abertura do Brutalter no celular: o halter voa em direção ao espelho, o vidro racha e os cacos caem mostrando o site em vermelho', cap: 'O voo, a batida e a queda' },
+        ],
+        list: [
+          ['WebGL puro', 'Os cacos são um desenho só, e a queda é calculada na placa de vídeo. Não há vídeo para baixar.'],
+          ['Curta e fácil de pular', 'Dura cerca de 2 segundos e sai com um toque. Quem prefere menos movimento (prefers-reduced-motion) não vê a abertura.'],
+        ],
+      },
+      {
+        title: 'A travessia',
+        lead: 'Ao rolar a página, o halter de 2 kg e o de 40 kg se chocam na linha do espelho, até o mais pesado vencer.',
+        shots: [
+          { src: '/img/brutalter-travessia.webp', alt: 'Halter de 2 kg no lado cinza e halter de 40 kg no lado vermelho batendo na linha do espelho, com raios saindo do choque', cap: 'O choque dos dois na linha' },
+        ],
+        list: [
+          ['Halteres em Three.js', 'O 3D só é carregado depois da abertura, para a primeira tela aparecer antes.'],
+          ['Menos movimento, mesmo conteúdo', 'Para quem prefere menos movimento, a travessia já aparece no final.'],
+        ],
+      },
+      {
+        title: 'Por trás das telas',
+        lead: 'Cinza e vermelho, cantos retos e letra larga, conferidos do celular ao computador.',
+        shots: [
+          { src: '/img/brutalter-mobile.webp', alt: 'Brutalter no celular, com o espelho dividido, o título Seu outro eu pega pesado e o botão Marcar aula teste', cap: 'O topo no celular' },
+          { src: '/img/brutalter-carteirinha.webp', alt: 'Carteirinha em formato de story: metade cinza e metade vermelha, o apelido Procrastinocaute e a semana de aulas', cap: 'A carteirinha, 1080 por 1920' },
+        ],
+        list: [
+          ['Carteirinha no aparelho', 'A imagem é desenhada no navegador. O nome, se a pessoa escrever, não sai do celular dela.'],
+          ['Várias telas', 'Conferido de 320 a 1568 pixels de largura, sem rolagem lateral.'],
+          ['Leve no celular', 'No teste em celular simulado, carrega em cerca de 2 segundos.'],
+          ['Sem framework e sem banco', 'TypeScript e Vite, com Three.js na travessia e Lenis para a rolagem suave no computador.'],
+          ['Aviso de demonstração', 'O site diz que a marca é fictícia e que preços, horários e aulas são exemplos. Nada é enviado. Fica fora das buscas (noindex).'],
+          ['Fotos com crédito', 'As fotos são do Pexels, com os links no rodapé do site.'],
+        ],
+      },
+      {
+        title: 'Link',
+        lead: 'No ar, para abrir no celular e soltar o seu Brutalter.',
+        body: ['É uma marca fictícia: serve de modelo para mostrar como ficaria o site da sua academia ou do seu estúdio de treino. Não há matrícula nem aulas reais.'],
       },
     ],
   },
